@@ -24,3 +24,9 @@ py -3 -I -B -X utf8 app/convert.py --help
 ```
 
 For actual source-mode conversions, use a Python environment with the pinned packages and unpack the matching CPU tools into `backends/llama/` and `backends/sd/`. For source-mode calibration, place the compiled shaders and helper in `app/vulkan/` and the optional capture worker in `app/capture-runtime/`.
+
+To verify a full Vulkan release, use the tagged checkout, a Python environment with the pinned packages, and a supported GPU. The check writes a JSON report to stdout and uses a synthetic tensor and activations. It verifies the EXE payload, GPU probe, CPU quantization and Vulkan ACTCAL round trip.
+
+```powershell
+python -I -B tests/check_release.py .\dist\GGUF-Converter.exe
+```
